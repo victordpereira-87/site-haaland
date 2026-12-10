@@ -1,0 +1,782 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Conheça Erling Haaland, o atacante norueguês do Manchester City.">
+<title>ERLING HAALAND | The Striker</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --fundo: #071522;
+    --superficie: #10283b;
+    --borda: #254157;
+    --texto: #f4f8fc;
+    --texto-suave: #b0c3d1;
+    --destaque: #65c8f2;
+    --destaque-escuro: #2699cc;
+    --sobre-destaque: #071522;
+    --largura: 1160px;
+    --raio: 12px;
+    --fonte: "Outfit", sans-serif;
+    --sombra: 0 12px 35px rgba(0,0,0,.2);
+    --suave: cubic-bezier(.22,1,.36,1);
+}
+
+:root[data-tema="claro"] {
+    --fundo: #f1f7fa;
+    --superficie: #ffffff;
+    --borda: #d5e4ed;
+    --texto: #10283b;
+    --texto-suave: #526c7e;
+    --destaque: #168fc4;
+    --destaque-escuro: #0873a5;
+    --sobre-destaque: #ffffff;
+    --sombra: 0 12px 35px rgba(20,60,90,.10);
+    color-scheme: light;
+}
+
+:root { color-scheme: dark; }
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--fundo);
+    color: var(--texto);
+    font: 400 16px/1.6 var(--fonte);
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: inherit; }
+
+button { font: inherit; }
+
+h1,h2,h3 {
+    line-height: 1.1;
+    letter-spacing: -.03em;
+}
+
+.container {
+    width: min(100% - 2rem, var(--largura));
+    margin-inline: auto;
+}
+
+:focus-visible {
+    outline: 3px solid var(--destaque);
+    outline-offset: 4px;
+}
+
+/* CABEÇALHO */
+
+.topo {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--fundo);
+    border-bottom: 1px solid var(--borda);
+}
+
+.topo-dentro {
+    min-height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.marca {
+    text-decoration: none;
+    font-weight: 900;
+    font-size: 1.25rem;
+    letter-spacing: -.05em;
+}
+
+.marca span { color: var(--destaque); }
+
+.menu-botao, .botao-tema {
+    min-height: 44px;
+    padding: 0 14px;
+    background: var(--superficie);
+    color: var(--texto);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    cursor: pointer;
+}
+
+.menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    padding: 1rem;
+    background: var(--superficie);
+    border-bottom: 1px solid var(--borda);
+}
+
+.menu.aberto { display: flex; }
+
+.menu a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    font-weight: 600;
+    color: var(--texto-suave);
+}
+
+.menu a:hover { color: var(--destaque); }
+
+/* BOTÕES */
+
+.botao {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 24px;
+    border-radius: var(--raio);
+    background: var(--destaque);
+    color: var(--sobre-destaque);
+    font-weight: 800;
+    text-decoration: none;
+    transition: transform .2s var(--suave),
+                background .2s var(--suave);
+}
+
+.botao:hover {
+    background: var(--destaque-escuro);
+    transform: translateY(-3px);
+}
+
+.botao-secundario {
+    background: transparent;
+    color: var(--texto);
+    border: 1px solid var(--borda);
+}
+
+/* HERO */
+
+.hero {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+    padding-block: 3rem;
+    min-height: 650px;
+}
+
+.etiqueta {
+    color: var(--destaque);
+    font-weight: 800;
+    letter-spacing: .16em;
+    font-size: .78rem;
+}
+
+.hero h1 {
+    font-size: clamp(3.5rem, 13vw, 7.5rem);
+    font-weight: 900;
+    margin: 1rem 0;
+    text-transform: uppercase;
+    letter-spacing: -.075em;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--destaque);
+}
+
+.hero p {
+    max-width: 470px;
+    color: var(--texto-suave);
+    font-size: 1.1rem;
+}
+
+.hero-botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 2rem;
+}
+
+.hero-foto {
+    position: relative;
+    min-height: 350px;
+    overflow: hidden;
+    border-radius: var(--raio);
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+}
+
+.hero-foto img {
+    width: 100%;
+    height: 100%;
+    min-height: 350px;
+    object-fit: cover;
+    object-position: center 20%;
+}
+
+.foto-legenda {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 2rem 1rem 1rem;
+    background: linear-gradient(transparent,rgba(0,0,0,.85));
+    color: white;
+    font-size: .85rem;
+}
+
+/* SEÇÕES */
+
+section { padding-block: 5rem; }
+
+.titulo-secao {
+    font-size: clamp(2rem,5vw,3.5rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+}
+
+.subtitulo {
+    color: var(--texto-suave);
+    max-width: 600px;
+    margin-bottom: 2.5rem;
+}
+
+/* ESTATÍSTICAS */
+
+.estatisticas {
+    background: var(--superficie);
+    border-block: 1px solid var(--borda);
+}
+
+.estatisticas-grade {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 2rem;
+}
+
+.numero {
+    font-size: clamp(2.5rem,8vw,4rem);
+    font-weight: 900;
+    color: var(--destaque);
+    line-height: 1;
+}
+
+.numero-legenda {
+    color: var(--texto-suave);
+    margin-top: .6rem;
+}
+
+/* HISTÓRIA */
+
+.historia-grade {
+    display: grid;
+    gap: 1rem;
+}
+
+.historia-item {
+    padding: 1.5rem;
+    border-left: 3px solid var(--destaque);
+    background: var(--superficie);
+    border-radius: 0 var(--raio) var(--raio) 0;
+}
+
+.historia-item h3 {
+    margin: 0 0 .5rem;
+    font-size: 1.35rem;
+}
+
+.historia-item p {
+    color: var(--texto-suave);
+    margin: 0;
+}
+
+/* ESTILO DE JOGO */
+
+.estilo-grade {
+    display: grid;
+    gap: 1rem;
+}
+
+.estilo-item {
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    padding: 1.5rem;
+    background: var(--superficie);
+}
+
+.estilo-item h3 {
+    color: var(--destaque);
+    font-size: 1.3rem;
+    margin-top: 0;
+}
+
+.estilo-item p {
+    color: var(--texto-suave);
+    margin-bottom: 0;
+}
+
+/* DESTAQUE */
+
+.destaque {
+    background: var(--destaque);
+    color: #071522;
+    padding: 3rem 1.5rem;
+    border-radius: var(--raio);
+}
+
+.destaque h2 {
+    font-size: clamp(2rem,6vw,4rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-top: 0;
+}
+
+.destaque p { max-width: 650px; }
+
+/* RODAPÉ */
+
+.rodape {
+    border-top: 1px solid var(--borda);
+    padding-block: 2.5rem;
+    color: var(--texto-suave);
+    text-align: center;
+}
+
+.rodape strong { color: var(--destaque); }
+
+.rodape a {
+    color: var(--destaque);
+    text-decoration: none;
+}
+
+/* ANIMAÇÕES */
+
+[data-revelar] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity .6s var(--suave),
+                transform .6s var(--suave);
+}
+
+[data-revelar].visivel {
+    opacity: 1;
+    transform: none;
+}
+
+@media (min-width: 768px) {
+    .menu-botao { display: none; }
+
+    .menu {
+        display: flex;
+        position: static;
+        flex-direction: row;
+        align-items: center;
+        gap: 1.5rem;
+        padding: 0;
+        background: transparent;
+        border: 0;
+    }
+
+    .hero {
+        grid-template-columns: 1fr 1fr;
+        padding-block: 4rem;
+    }
+
+    .hero-foto { min-height: 490px; }
+
+    .hero-foto img { min-height: 490px; }
+
+    .estatisticas-grade {
+        grid-template-columns: repeat(4,1fr);
+    }
+
+    .historia-grade {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .estilo-grade {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+    }
+}
+
+@media (min-width: 1100px) {
+    .hero { min-height: 720px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    [data-revelar] {
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topo">
+    <div class="container topo-dentro">
+
+        <a href="#inicio" class="marca">
+            HAALAND<span>.</span>
+        </a>
+
+        <button class="menu-botao" id="menu-botao"
+            type="button" aria-expanded="false" aria-controls="menu">
+            Menu
+        </button>
+
+        <nav class="menu" id="menu" aria-label="Menu principal">
+            <a href="#inicio">Início</a>
+            <a href="#historia">Trajetória</a>
+            <a href="#estatisticas">Números</a>
+            <a href="#estilo">Estilo de jogo</a>
+            <button class="botao-tema" id="botao-tema"
+                type="button" aria-label="Alternar tema">
+                ☀ / ☾
+            </button>
+        </nav>
+
+    </div>
+</header>
+
+<main id="inicio">
+
+    <!-- APRESENTAÇÃO -->
+
+    <section class="container hero">
+
+        <div data-revelar>
+            <span class="etiqueta">THE NORWEGIAN MACHINE · Nº 9</span>
+
+            <h1>
+                ERLING
+                <span>HAALAND</span>
+            </h1>
+
+            <p>
+                Velocidade, força e precisão.
+                Conheça um dos atacantes mais marcantes
+                do futebol mundial.
+            </p>
+
+            <div class="hero-botoes">
+                <a href="#historia" class="botao">Conhecer história</a>
+                <a href="#estatisticas" class="botao botao-secundario">
+                    Ver números
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-foto" data-revelar>
+            <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Erling_Haaland_2023.jpg"
+                alt="Erling Haaland, atacante norueguês"
+                width="700"
+                height="850"
+                fetchpriority="high"
+                onerror="this.style.display='none'; this.nextElementSibling.hidden=false;"
+            >
+            <div class="foto-legenda" hidden>
+                Imagem indisponível. Adicione uma fotografia
+                autorizada de Erling Haaland nesta área.
+            </div>
+            <div class="foto-legenda">
+                ERLING BRAUT HAALAND · MANCHESTER CITY
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ESTATÍSTICAS -->
+
+    <section class="estatisticas" id="estatisticas">
+        <div class="container">
+
+            <span class="etiqueta">TEMPORADA HISTÓRICA</span>
+            <h2 class="titulo-secao">2022 / 23</h2>
+
+            <p class="subtitulo">
+                Uma temporada inesquecível em sua estreia
+                pelo Manchester City.
+            </p>
+
+            <div class="estatisticas-grade">
+
+                <div data-revelar>
+                    <div class="numero">52</div>
+                    <div class="numero-legenda">
+                        Gols em todas as competições
+                    </div>
+                </div>
+
+                <div data-revelar>
+                    <div class="numero">36</div>
+                    <div class="numero-legenda">
+                        Gols na Premier League
+                    </div>
+                </div>
+
+                <div data-revelar>
+                    <div class="numero">12</div>
+                    <div class="numero-legenda">
+                        Gols na Champions League
+                    </div>
+                </div>
+
+                <div data-revelar>
+                    <div class="numero">1</div>
+                    <div class="numero-legenda">
+                        Champions League conquistada
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- TRAJETÓRIA -->
+
+    <section class="container" id="historia">
+
+        <span class="etiqueta">DO COMEÇO AO TOPO</span>
+        <h2 class="titulo-secao">Sua trajetória</h2>
+
+        <p class="subtitulo">
+            Uma carreira construída com dedicação,
+            gols e grandes conquistas.
+        </p>
+
+        <div class="historia-grade">
+
+            <article class="historia-item" data-revelar>
+                <h3>2000 · O nascimento</h3>
+                <p>
+                    Erling Braut Haaland nasceu em 21 de julho
+                    de 2000, em Leeds, na Inglaterra.
+                    É filho do ex-jogador Alf-Inge Haaland.
+                </p>
+            </article>
+
+            <article class="historia-item" data-revelar>
+                <h3>2017 · Molde</h3>
+                <p>
+                    No futebol profissional, ganhou destaque
+                    atuando pelo Molde, da Noruega.
+                </p>
+            </article>
+
+            <article class="historia-item" data-revelar>
+                <h3>2019 · Red Bull Salzburg</h3>
+                <p>
+                    Chamou a atenção do futebol europeu
+                    com suas atuações e gols na Áustria.
+                </p>
+            </article>
+
+            <article class="historia-item" data-revelar>
+                <h3>2020 · Borussia Dortmund</h3>
+                <p>
+                    Continuou evoluindo na Alemanha e se
+                    consolidou entre os grandes atacantes
+                    da nova geração.
+                </p>
+            </article>
+
+            <article class="historia-item" data-revelar>
+                <h3>2022 · Manchester City</h3>
+                <p>
+                    Chegou à Inglaterra e rapidamente
+                    começou a quebrar recordes de gols.
+                </p>
+            </article>
+
+            <article class="historia-item" data-revelar>
+                <h3>2023 · A tríplice coroa</h3>
+                <p>
+                    Foi peça importante na conquista da
+                    Premier League, FA Cup e Champions League.
+                </p>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- ESTILO DE JOGO -->
+
+    <section id="estilo" style="background:var(--superficie);">
+        <div class="container">
+
+            <span class="etiqueta">O QUE FAZ A DIFERENÇA</span>
+            <h2 class="titulo-secao">Estilo de jogo</h2>
+
+            <p class="subtitulo">
+                Características que tornam Haaland
+                um atacante tão perigoso.
+            </p>
+
+            <div class="estilo-grade">
+
+                <article class="estilo-item" data-revelar>
+                    <h3>01. Velocidade</h3>
+                    <p>
+                        Explora os espaços nas costas da defesa
+                        e consegue acelerar rapidamente
+                        em direção ao gol.
+                    </p>
+                </article>
+
+                <article class="estilo-item" data-revelar>
+                    <h3>02. Força física</h3>
+                    <p>
+                        Usa sua força e seu porte físico
+                        para disputar espaço com os
+                        defensores adversários.
+                    </p>
+                </article>
+
+                <article class="estilo-item" data-revelar>
+                    <h3>03. Finalização</h3>
+                    <p>
+                        Possui grande capacidade de finalizar
+                        com precisão, principalmente
+                        dentro da área.
+                    </p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- DESTAQUE FINAL -->
+
+    <section class="container">
+        <div class="destaque" data-revelar>
+
+            <span class="etiqueta" style="color:#071522;">
+                THE NUMBER NINE
+            </span>
+
+            <h2>O FUTURO<br>CONTINUA.</h2>
+
+            <p>
+                Com talento, dedicação e ambição,
+                Erling Haaland segue construindo
+                sua história no futebol.
+            </p>
+
+            <a href="https://www.mancity.com/players/erling-haaland"
+                class="botao botao-secundario"
+                target="_blank"
+                rel="noopener noreferrer"
+                style="border-color:#071522;color:#071522;">
+                Perfil oficial
+            </a>
+
+        </div>
+    </section>
+
+</main>
+
+<footer class="rodape">
+    <div class="container">
+        <p>
+            Projeto de fã dedicado a
+            <strong>Erling Haaland</strong>.
+        </p>
+        <p>
+            Site independente, sem vínculo oficial
+            com o Manchester City.
+        </p>
+        <p>Desenvolvido com HTML, CSS e JavaScript.</p>
+    </div>
+</footer>
+
+<script>
+
+// MENU PARA CELULAR
+
+const menuBotao = document.getElementById('menu-botao');
+const menu = document.getElementById('menu');
+
+menuBotao.addEventListener('click', () => {
+    const aberto = menu.classList.toggle('aberto');
+
+    menuBotao.setAttribute('aria-expanded', aberto);
+});
+
+menu.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+        menu.classList.remove('aberto');
+        menuBotao.setAttribute('aria-expanded', 'false');
+    });
+});
+
+// ALTERNAR TEMA
+
+const botaoTema = document.getElementById('botao-tema');
+
+const temaSalvo = localStorage.getItem('tema');
+
+if (temaSalvo) {
+    document.documentElement.dataset.tema = temaSalvo;
+}
+
+botaoTema.addEventListener('click', () => {
+
+    const escuro =
+        document.documentElement.dataset.tema !== 'escuro';
+
+    const novoTema = escuro ? 'escuro' : 'claro';
+
+    document.documentElement.dataset.tema = novoTema;
+
+    localStorage.setItem('tema', novoTema);
+
+});
+
+// ANIMAÇÃO AO ROLAR A PÁGINA
+
+const observador = new IntersectionObserver((itens) => {
+
+    itens.forEach((item) => {
+
+        if (item.isIntersecting) {
+
+            item.target.classList.add('visivel');
+
+            observador.unobserve(item.target);
+
+        }
+
+    });
+
+}, { threshold: 0.15 });
+
+document.querySelectorAll('[data-revelar]').forEach((elemento) => {
+    observador.observe(elemento);
+});
+
+</script>
+
+</body>
+</html>
